@@ -14,6 +14,11 @@ export function renderAtRoute(path) {
   return router;
 }
 
+export function renderAtRouteAuthenticated(path) {
+  localStorage.setItem("token", "fake-token");
+  return renderAtRoute(path);
+}
+
 export async function fillAndSubmitLoginForm(
   user,
   username = "testuser",

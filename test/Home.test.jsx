@@ -1,6 +1,5 @@
 import { describe, test, expect, vi, beforeEach } from "vitest";
 import { screen, within } from "@testing-library/react";
-import { RouterProvider } from "react-router-dom";
 import { renderAtRouteAuthenticated } from "./utils/testHelpers";
 import { api } from "../src/api/index.js";
 import userEvent from "@testing-library/user-event";
@@ -75,7 +74,7 @@ describe("viewing post lists", () => {
   test("published link displays only published posts", async () => {
     renderAtRouteAuthenticated("/");
     const user = userEvent.setup();
-    await user.click(screen.getByRole("link", { name: /published/i }));
+    await user.click(screen.getByRole("link", { name: /^published/i }));
     const articles = screen.getAllByRole("article");
 
     expect(articles).toHaveLength(1);

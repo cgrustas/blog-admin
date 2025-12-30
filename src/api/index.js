@@ -17,4 +17,19 @@ export const api = {
       return res.json();
     },
   },
+  posts: {
+    getAll: async () => {
+      const res = await fetch(`${API_BASE}/posts`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Post retrieval failed");
+      }
+
+      return res.json();
+    },
+  },
 };

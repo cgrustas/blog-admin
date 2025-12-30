@@ -1,9 +1,6 @@
-import { describe, test, expect, vi, beforeEach } from "vitest";
+import { describe, test, expect, beforeEach } from "vitest";
 import { screen } from "@testing-library/react";
-import { RouterProvider } from "react-router-dom";
 import { renderAtRoute } from "./utils/testHelpers";
-
-vi.mock("../src/api/index.js");
 
 beforeEach(() => {
   localStorage.clear();
