@@ -1,0 +1,45 @@
+import { test, expect, vi, beforeEach } from "vitest";
+import { screen, within } from "@testing-library/react";
+import { renderAtRouteAuthenticated } from "./utils/testHelpers";
+import { api, mockPosts } from "../src/api/index.js";
+
+vi.mock("../src/api/index.js");
+
+beforeEach(() => {
+  localStorage.clear();
+  vi.clearAllMocks();
+});
+
+test("post detail page displays comment username and content", async () => {
+  api.posts.getById.mockResolvedValue({
+    id: 1,
+    title: "title1",
+    content: "content1",
+    isPublished: false,
+    createdAt: new Date(2001, 1, 1),
+    comments: [],
+    author: "author1",
+    authorId: 1,
+  });
+  api.comments.getAllByPostId.mockResolvedValue([
+    {
+      id: 1,
+      content: "comment-content1",
+      createdAt: new Date(),
+      author: { username: "commenter1" },
+      authorId: 5,
+      post: mockPosts[0],
+      postId: mockPosts[0].id,
+    },
+  ]);
+
+  renderAtRouteAuthenticated("/posts/1");
+  const articles = await screen.findAllByRole("article");
+
+  expect(
+    await within(articles[0]).findByText("commenter1")
+  ).toBeInTheDocument();
+  expect(
+    await within(articles[0]).findByText("comment-content1")
+  ).toBeInTheDocument();
+});

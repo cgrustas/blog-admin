@@ -44,4 +44,7 @@ export const api = {
     edit: vi.fn(),
     delete: vi.fn(),
   },
+  comments: {
+    getAllByPostId: vi.fn(),
+  },
 };
