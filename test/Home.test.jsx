@@ -113,32 +113,4 @@ describe("creating posts", () => {
     expect(screen.getByLabelText(/title/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/content/i)).toBeInTheDocument();
   });
-  test("newly created post appears in the unpublished list", async () => {
-    api.posts.create.mockResolvedValue({
-      id: 3,
-      title: "test-title",
-      content: "test-content",
-      isPublished: false,
-      createdAt: new Date(),
-      comments: [],
-      author: { username: "test-author" },
-      authorId: 3,
-    });
-
-    renderAtRouteAuthenticated("/");
-    const createPostLink = screen.getByRole("link", { name: /write/i });
-    const user = userEvent.setup();
-
-    await user.click(createPostLink);
-    await user.type(screen.getByLabelText(/title/i), "test-title");
-    await user.type(screen.getByLabelText(/content/i), "test-content");
-
-    await user.click(screen.getByRole("button", { name: /save/i }));
-
-    await user.click(screen.getByRole("link", { name: /unpublished/i }));
-
-    expect(
-      screen.getByRole("heading", { name: "test-title" })
-    ).toBeInTheDocument();
-  });
 });

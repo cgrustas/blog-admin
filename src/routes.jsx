@@ -3,6 +3,7 @@ import Home from "./components/Home/Home";
 import Login from "./components/Login/Login";
 import PostDetails from "./components/PostDetails/PostDetails";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+import CreatePost from "./components/CreatePost/CreatePost";
 
 const routes = [
   {
@@ -14,7 +15,14 @@ const routes = [
         element: <ProtectedRoute />,
         children: [
           { index: true, element: <Home /> },
-          { path: "/posts/:id", element: <PostDetails /> },
+          {
+            path: "/posts/:id",
+            element: <PostDetails />,
+          },
+          {
+            path: "/posts/new",
+            element: <CreatePost />,
+          },
         ],
       },
     ],
