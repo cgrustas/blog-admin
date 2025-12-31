@@ -130,7 +130,7 @@ describe("deleting posts", () => {
       name: /delete/i,
     });
 
-    user.click(deleteButton);
+    await user.click(deleteButton);
 
     expect(
       screen.queryByRole("heading", { name: "title1" })

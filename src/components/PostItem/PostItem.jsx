@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
 
-export default function PostItem({ post, onPublishToggleClick }) {
+export default function PostItem({
+  post,
+  onPublishToggleClick,
+  onDeleteClick,
+}) {
   return (
     <li>
       <article>
@@ -14,6 +18,7 @@ export default function PostItem({ post, onPublishToggleClick }) {
           </button>
           <Link to={`/posts/${post.id}`}>View</Link>
           <Link to={`/posts/${post.id}/edit`}>edit</Link>
+          <button onClick={() => onDeleteClick(post.id)}>Delete</button>
         </div>
       </article>
     </li>

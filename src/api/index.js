@@ -58,5 +58,18 @@ export const api = {
 
       return res.json();
     },
+    delete: async (id) => {
+      const res = await fetch(`${API_BASE}/posts/${id}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to delete post");
+      }
+
+      return res.json();
+    },
   },
 };

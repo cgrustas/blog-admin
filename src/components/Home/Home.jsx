@@ -32,6 +32,12 @@ export default function Home() {
     setPosts(newPosts);
   }
 
+  async function handleDeletePost(postId) {
+    await api.posts.delete(postId);
+    const newPosts = posts.filter((post) => post.id !== postId);
+    setPosts(newPosts);
+  }
+
   let filteredPosts;
   if (filter === "unpublished")
     filteredPosts = posts.filter((post) => !post.isPublished);
@@ -52,6 +58,7 @@ export default function Home() {
                 post={post}
                 key={post.id}
                 onPublishToggleClick={handlePublishToggleClick}
+                onDeleteClick={handleDeletePost}
               />
             );
           })
