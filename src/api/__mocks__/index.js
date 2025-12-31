@@ -6,5 +6,6 @@ export const api = {
   },
   posts: {
     getAll: vi.fn().mockResolvedValue([]),
+    update: vi.fn(),
   },
 };
