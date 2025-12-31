@@ -18,6 +18,18 @@ export default function Home() {
     fetchPosts();
   }, []);
 
+  async function handlePublishToggleClick(postId) {
+    const post = posts.find((post) => post.id === postId);
+    const toggledPost = await api.posts.update(postId, {
+      isPublished: !post.isPublished,
+    });
+    const newPosts = posts.map((post) => {
+      return post.id === postId ? toggledPost : post;
+    });
+
+    setPosts(newPosts);
+  }
+
   let filteredPosts;
   if (filter === "unpublished")
     filteredPosts = posts.filter((post) => !post.isPublished);
@@ -33,7 +45,13 @@ export default function Home() {
       <ul>
         {filteredPosts.length > 0 ? (
           filteredPosts.map((post) => {
-            return <PostItem post={post} key={post.id} />;
+            return (
+              <PostItem
+                post={post}
+                key={post.id}
+                onPublishToggleClick={handlePublishToggleClick}
+              />
+            );
           })
         ) : (
           <p>Post list is empty</p>

@@ -31,5 +31,19 @@ export const api = {
 
       return res.json();
     },
+    update: async (id, updatedFields) => {
+      const res = await fetch(`${API_BASE}/posts/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedFields),
+      });
+
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Post update failed");
+      }
+
+      return res.json();
+    },
   },
 };

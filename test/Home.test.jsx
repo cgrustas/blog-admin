@@ -113,7 +113,7 @@ describe("publishing/unpublishing posts", () => {
 
     await user.click(publishButton);
 
-    await user.click(screen.getByRole("link", { name: /^published/ }));
+    await user.click(screen.getByRole("link", { name: /^published/i }));
     expect(screen.getByRole("heading", { name: "title1" })).toBeInTheDocument();
   });
   test("unpublish button unpublishes posts", async () => {
@@ -140,7 +140,7 @@ describe("publishing/unpublishing posts", () => {
 
     await user.click(unpublishButton);
 
-    await user.click(screen.getByRole("link", { name: /unpublished/ }));
+    await user.click(screen.getByRole("link", { name: /unpublished/i }));
     expect(screen.getByRole("heading", { name: "title3" })).toBeInTheDocument();
   });
 });
