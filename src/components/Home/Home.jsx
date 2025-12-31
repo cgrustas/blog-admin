@@ -18,6 +18,8 @@ export default function Home() {
     fetchPosts();
   }, []);
 
+  if (!posts) return <p>Loading...</p>;
+
   async function handlePublishToggleClick(postId) {
     const post = posts.find((post) => post.id === postId);
     const toggledPost = await api.posts.update(postId, {

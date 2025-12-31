@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function PostItem({ post, onPublishToggleClick }) {
   return (
     <li>
@@ -7,15 +9,10 @@ export default function PostItem({ post, onPublishToggleClick }) {
           {post.createdAt.toLocaleDateString()}
         </time>
         <div>
-          {post.isPublished ? (
-            <button onClick={() => onPublishToggleClick(post.id)}>
-              Unpublish
-            </button>
-          ) : (
-            <button onClick={() => onPublishToggleClick(post.id)}>
-              Publish
-            </button>
-          )}
+          <button onClick={() => onPublishToggleClick(post.id)}>
+            {post.isPublished ? "Unpublish" : "Publish"}
+          </button>
+          <Link to={`/posts/${post.id}`}>View</Link>
         </div>
       </article>
     </li>

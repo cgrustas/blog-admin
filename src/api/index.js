@@ -31,6 +31,19 @@ export const api = {
 
       return res.json();
     },
+    getById: async (id) => {
+      const res = await fetch(`${API_BASE}/posts/${id}`, {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Post retrieval failed");
+      }
+
+      return res.json();
+    },
     update: async (id, updatedFields) => {
       const res = await fetch(`${API_BASE}/posts/${id}`, {
         method: "PATCH",
