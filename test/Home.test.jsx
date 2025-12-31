@@ -58,14 +58,9 @@ describe("viewing post lists", () => {
 describe("publishing/unpublishing posts", () => {
   test("publish button publishes posts", async () => {
     api.posts.update.mockResolvedValue({
-      id: 1,
       title: "title1",
-      content: "content1",
       isPublished: true,
-      createdAt: new Date(2001, 1, 1),
-      comments: [],
-      author: "author1",
-      authorId: 1,
+      createdAt: new Date(),
     });
 
     renderAtRouteAuthenticated("/");
@@ -85,14 +80,9 @@ describe("publishing/unpublishing posts", () => {
   });
   test("unpublish button unpublishes posts", async () => {
     api.posts.update.mockResolvedValue({
-      id: 3,
       title: "title3",
-      content: "content3",
       isPublished: false,
-      createdAt: new Date(2003, 3, 3),
-      comments: [],
-      author: "author3",
-      authorId: 3,
+      createdAt: new Date(),
     });
 
     renderAtRouteAuthenticated("/");
@@ -109,5 +99,46 @@ describe("publishing/unpublishing posts", () => {
 
     await user.click(screen.getByRole("link", { name: /unpublished/i }));
     expect(screen.getByRole("heading", { name: "title3" })).toBeInTheDocument();
+  });
+});
+
+describe("creating posts", () => {
+  test("new post link redirects user to a post form page", async () => {
+    renderAtRouteAuthenticated("/");
+    const createPostLink = screen.getByRole("link", { name: /write/i });
+    const user = userEvent.setup();
+
+    await user.click(createPostLink);
+
+    expect(screen.getByLabelText(/title/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/content/i)).toBeInTheDocument();
+  });
+  test("newly created post appears in the unpublished list", async () => {
+    api.posts.create.mockResolvedValue({
+      id: 3,
+      title: "test-title",
+      content: "test-content",
+      isPublished: false,
+      createdAt: new Date(),
+      comments: [],
+      author: { username: "test-author" },
+      authorId: 3,
+    });
+
+    renderAtRouteAuthenticated("/");
+    const createPostLink = screen.getByRole("link", { name: /write/i });
+    const user = userEvent.setup();
+
+    await user.click(createPostLink);
+    await user.type(screen.getByLabelText(/title/i), "test-title");
+    await user.type(screen.getByLabelText(/content/i), "test-content");
+
+    await user.click(screen.getByRole("button", { name: /save/i }));
+
+    await user.click(screen.getByRole("link", { name: /unpublished/i }));
+
+    expect(
+      screen.getByRole("heading", { name: "test-title" })
+    ).toBeInTheDocument();
   });
 });

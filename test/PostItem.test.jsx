@@ -34,10 +34,10 @@ describe("viewing posts", () => {
       name: /view/i,
     });
 
-    expect(screen.queryByText(/content/i)).not.toBeInTheDocument();
+    expect(screen.queryByText("content1")).not.toBeInTheDocument();
 
     await user.click(viewLink);
 
-    expect(screen.getByText(/content/i)).toBeInTheDocument();
+    expect(screen.getByText("content1")).toBeInTheDocument();
   });
 });
