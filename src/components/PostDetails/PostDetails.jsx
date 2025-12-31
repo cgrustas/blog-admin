@@ -1,7 +1,8 @@
-import { useParams } from "react-router";
+import { useParams } from "react-router-dom";
 import { api } from "../../api";
 import { useState, useEffect } from "react";
 import Comment from "../Comment/Comment";
+import CommentForm from "../CommentForm/CommentForm";
 
 export default function PostDetails() {
   const { id } = useParams();
@@ -17,6 +18,20 @@ export default function PostDetails() {
 
   if (!post) return <p>Loading...</p>;
 
+  async function handleCreateComment(e) {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const content = formData.get("content");
+
+    const newComment = await api.comments.create(id, { content });
+    const newPost = {
+      ...post,
+      comments: [...post.comments, newComment],
+    };
+
+    setPost(newPost);
+  }
+
   return (
     <div>
       <section>
@@ -31,6 +46,7 @@ export default function PostDetails() {
         <p>{post.content}</p>
       </section>
       <section>
+        <CommentForm onSubmit={handleCreateComment} />
         {post.comments.map((comment) => (
           <Comment comment={comment} key={comment.id} />
         ))}

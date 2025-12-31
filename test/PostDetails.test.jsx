@@ -68,7 +68,7 @@ describe("creating comments", () => {
     const respondButton = screen.getByRole("button", { name: /respond/i });
     await user.click(respondButton);
 
-    expect(api.comments.create).toHaveBeenCalledWith(1, {
+    expect(api.comments.create).toHaveBeenCalledWith("1", {
       content: "my-thoughts",
     });
   });

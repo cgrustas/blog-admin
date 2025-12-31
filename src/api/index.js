@@ -72,4 +72,20 @@ export const api = {
       return res.json();
     },
   },
+  comments: {
+    create: async (postId, content) => {
+      const res = await fetch(`${API_BASE}/posts/${postId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: { content },
+      });
+
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to create comment");
+      }
+
+      return res.json();
+    },
+  },
 };
