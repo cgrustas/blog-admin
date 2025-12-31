@@ -114,3 +114,26 @@ describe("creating posts", () => {
     expect(screen.getByLabelText(/content/i)).toBeInTheDocument();
   });
 });
+
+describe("deleting posts", () => {
+  test("delete button removes post from post list", async () => {
+    api.posts.delete.mockResolvedValue({});
+    const user = userEvent.setup();
+
+    renderAtRouteAuthenticated("/");
+
+    const articles = await screen.findAllByRole("article");
+    const article = articles.find((a) =>
+      within(a).queryByRole("heading", { name: "title1" })
+    );
+    const deleteButton = within(article).getByRole("button", {
+      name: /delete/i,
+    });
+
+    user.click(deleteButton);
+
+    expect(
+      screen.queryByRole("heading", { name: "title1" })
+    ).not.toBeInTheDocument();
+  });
+});
