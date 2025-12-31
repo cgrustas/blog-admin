@@ -9,39 +9,6 @@ vi.mock("../src/api/index.js");
 beforeEach(() => {
   localStorage.clear();
   vi.clearAllMocks();
-
-  api.posts.getAll.mockResolvedValue([
-    {
-      id: 1,
-      title: "title1",
-      content: "content1",
-      isPublished: false,
-      createdAt: new Date(2001, 1, 1),
-      comments: [],
-      author: "author1",
-      authorId: 1,
-    },
-    {
-      id: 2,
-      title: "title2",
-      content: "content2",
-      isPublished: false,
-      createdAt: new Date(2002, 2, 2),
-      comments: [],
-      author: "author2",
-      authorId: 2,
-    },
-    {
-      id: 3,
-      title: "title3",
-      content: "content3",
-      isPublished: true,
-      createdAt: new Date(2003, 3, 3),
-      comments: [],
-      author: "author3",
-      authorId: 3,
-    },
-  ]);
 });
 
 describe("viewing post lists", () => {
