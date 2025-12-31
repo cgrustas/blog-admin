@@ -22,7 +22,7 @@ export default function Home() {
 
   async function handlePublishToggleClick(postId) {
     const post = posts.find((post) => post.id === postId);
-    const toggledPost = await api.posts.update(postId, {
+    const toggledPost = await api.posts.edit(postId, {
       isPublished: !post.isPublished,
     });
     const newPosts = posts.map((post) => {

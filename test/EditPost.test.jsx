@@ -11,7 +11,7 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
-test("calls the update post API with the form data", async () => {
+test("calls the edit post API with the form data", async () => {
   const user = userEvent.setup();
   renderAtRouteAuthenticated("/");
 
@@ -21,31 +21,31 @@ test("calls the update post API with the form data", async () => {
   );
 
   const viewLink = within(article).getByRole("link", {
-    name: /view/i,
+    name: /edit/i,
   });
 
   await user.click(viewLink);
 
-  await user.type(screen.getByLabelText(/title/i), "-updated");
-  await user.type(screen.getByLabelText(/content/i), "-updated");
+  await user.type(screen.getByLabelText(/title/i), "-edited");
+  await user.type(screen.getByLabelText(/content/i), "-edited");
 
   await user.click(screen.getByRole("button", { name: /save/i }));
 
-  expect(api.posts.update).toHaveBeenCalledWith({
-    title: "title1-updated",
-    content: "content1-updated",
+  expect(api.posts.edit).toHaveBeenCalledWith({
+    title: "title1-edited",
+    content: "content1-edited",
   });
 });
 
 test("redirects to homepage on a successful submission", async () => {
   const user = userEvent.setup();
-  api.posts.update.mockResolvedValue({});
+  api.posts.edit.mockResolvedValue({});
 
   renderAtRouteAuthenticated(`/posts/1`);
 
   await screen.findByLabelText(/title/i); // wait for form to load
-  await user.type(screen.getByLabelText(/title/i), "-updated");
-  await user.type(screen.getByLabelText(/content/i), "-updated");
+  await user.type(screen.getByLabelText(/title/i), "-edited");
+  await user.type(screen.getByLabelText(/content/i), "-edited");
 
   await user.click(screen.getByRole("button", { name: /save/i }));
 

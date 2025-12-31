@@ -57,7 +57,7 @@ describe("viewing post lists", () => {
 
 describe("publishing/unpublishing posts", () => {
   test("publish button publishes posts", async () => {
-    api.posts.update.mockResolvedValue({
+    api.posts.edit.mockResolvedValue({
       title: "title1",
       isPublished: true,
       createdAt: new Date(),
@@ -79,7 +79,7 @@ describe("publishing/unpublishing posts", () => {
     expect(screen.getByRole("heading", { name: "title1" })).toBeInTheDocument();
   });
   test("unpublish button unpublishes posts", async () => {
-    api.posts.update.mockResolvedValue({
+    api.posts.edit.mockResolvedValue({
       title: "title3",
       isPublished: false,
       createdAt: new Date(),

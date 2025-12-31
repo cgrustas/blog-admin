@@ -41,6 +41,6 @@ export const api = {
     create: vi.fn(),
     getAll: vi.fn(() => Promise.resolve(mockPosts)),
     getById: vi.fn(),
-    update: vi.fn(),
+    edit: vi.fn(),
   },
 };

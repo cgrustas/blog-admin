@@ -4,6 +4,7 @@ import Login from "./components/Login/Login";
 import PostDetails from "./components/PostDetails/PostDetails";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import CreatePost from "./components/CreatePost/CreatePost";
+import EditPost from "./components/EditPost/EditPost";
 
 const routes = [
   {
@@ -22,6 +23,10 @@ const routes = [
           {
             path: "/posts/new",
             element: <CreatePost />,
+          },
+          {
+            path: "/posts/:id/edit",
+            element: <EditPost />,
           },
         ],
       },

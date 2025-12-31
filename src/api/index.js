@@ -44,16 +44,16 @@ export const api = {
 
       return res.json();
     },
-    update: async (id, updatedFields) => {
+    edit: async (id, editFields) => {
       const res = await fetch(`${API_BASE}/posts/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(updatedFields),
+        body: JSON.stringify(editFields),
       });
 
       if (!res.ok) {
         const error = await res.json();
-        throw new Error(error.message || "Post update failed");
+        throw new Error(error.message || "Post edit failed");
       }
 
       return res.json();

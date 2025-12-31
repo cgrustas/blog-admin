@@ -13,6 +13,7 @@ export default function PostItem({ post, onPublishToggleClick }) {
             {post.isPublished ? "Unpublish" : "Publish"}
           </button>
           <Link to={`/posts/${post.id}`}>View</Link>
+          <Link to={`/posts/${post.id}/edit`}>edit</Link>
         </div>
       </article>
     </li>
