@@ -3,6 +3,7 @@ import { api } from "../../api";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import PostNav from "../PostNav/PostNav";
+import PostItem from "../PostItem/PostItem";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
@@ -32,16 +33,7 @@ export default function Home() {
       <ul>
         {filteredPosts.length > 0 ? (
           filteredPosts.map((post) => {
-            return (
-              <li key={post.id}>
-                <article>
-                  <h2>{post.title}</h2>
-                  <time dateTime={post.createdAt.toISOString()}>
-                    {post.createdAt.toLocaleDateString()}
-                  </time>
-                </article>
-              </li>
-            );
+            return <PostItem post={post} key={post.id} />;
           })
         ) : (
           <p>Post list is empty</p>
