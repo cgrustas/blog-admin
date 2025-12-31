@@ -1,14 +1,18 @@
-export default function PostForm({ onSubmit }) {
+export default function PostForm({ title, content, onSubmit }) {
   return (
     <div>
       <form onSubmit={onSubmit}>
         <div>
           <label htmlFor="title">Title:</label>
-          <input type="text" id="title" name="title" />
+          <input type="text" id="title" name="title" defaultValue={title} />
         </div>
         <div>
           <label htmlFor="content">Content:</label>
-          <textarea name="content" id="content"></textarea>
+          <textarea
+            name="content"
+            id="content"
+            defaultValue={content}
+          ></textarea>
         </div>
         <button>Save</button>
       </form>
