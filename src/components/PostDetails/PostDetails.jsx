@@ -1,6 +1,7 @@
 import { useParams } from "react-router";
 import { api } from "../../api";
 import { useState, useEffect } from "react";
+import Comment from "../Comment/Comment";
 
 export default function PostDetails() {
   const { id } = useParams();
@@ -28,6 +29,11 @@ export default function PostDetails() {
           <span>{post.isPublished ? "Published" : "Unpublished"}</span>
         </div>
         <p>{post.content}</p>
+      </section>
+      <section>
+        {post.comments.map((comment) => (
+          <Comment comment={comment} key={comment.id} />
+        ))}
       </section>
     </div>
   );

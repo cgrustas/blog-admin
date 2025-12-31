@@ -17,21 +17,20 @@ test("post detail page displays comment username and content", async () => {
     content: "content1",
     isPublished: false,
     createdAt: new Date(2001, 1, 1),
-    comments: [],
+    comments: [
+      {
+        id: 1,
+        content: "comment-content1",
+        createdAt: new Date(),
+        author: { username: "commenter1" },
+        authorId: 5,
+        post: mockPosts[0],
+        postId: mockPosts[0].id,
+      },
+    ],
     author: "author1",
     authorId: 1,
   });
-  api.comments.getAllByPostId.mockResolvedValue([
-    {
-      id: 1,
-      content: "comment-content1",
-      createdAt: new Date(),
-      author: { username: "commenter1" },
-      authorId: 5,
-      post: mockPosts[0],
-      postId: mockPosts[0].id,
-    },
-  ]);
 
   renderAtRouteAuthenticated("/posts/1");
   const articles = await screen.findAllByRole("article");
