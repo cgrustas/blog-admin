@@ -32,3 +32,18 @@ test("edit button is visible for comments by other users", async () => {
 
   expect(editButton).toBeInTheDocument();
 });
+
+test("delete button is visible for comments by other users", async () => {
+  // mockPosts[0].comments[0] has authorId: 5, different from logged-in user's id of 1
+  api.posts.getById.mockResolvedValue(mockPosts[0]);
+
+  renderAtRouteAuthenticated("/posts/1");
+
+  const commentText = await screen.findByText("comment-content1");
+  const commentArticle = commentText.closest("article");
+  const deleteButton = within(commentArticle).getByRole("button", {
+    name: /delete/i,
+  });
+
+  expect(deleteButton).toBeInTheDocument();
+});

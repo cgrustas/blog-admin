@@ -54,3 +54,20 @@ describe("creating comments", () => {
     });
   });
 });
+
+test("delete button click removes comment from the list", async () => {
+  const user = userEvent.setup();
+  api.posts.getById.mockResolvedValue(mockPosts[0]);
+
+  renderAtRouteAuthenticated("/posts/1");
+
+  const commentText = await screen.findByText("comment-content1");
+  const commentArticle = commentText.closest("article");
+  const deleteButton = within(commentArticle).getByRole("button", {
+    name: /delete/i,
+  });
+
+  await user.click(deleteButton);
+
+  expect(screen.queryByText("comment-content1")).not.toBeInTheDocument();
+});
