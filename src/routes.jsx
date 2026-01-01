@@ -5,7 +5,7 @@ import PostDetails from "./components/PostDetails/PostDetails";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import CreatePost from "./components/CreatePost/CreatePost";
 import EditPost from "./components/EditPost/EditPost";
-import ErrorPage from "./ErrorPage";
+import ErrorPage from "./components/ErrorPage/ErrorPage";
 
 const routes = [
   {

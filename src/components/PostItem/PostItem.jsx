@@ -17,7 +17,7 @@ export default function PostItem({
             {post.isPublished ? "Unpublish" : "Publish"}
           </button>
           <Link to={`/posts/${post.id}`}>View</Link>
-          <Link to={`/posts/${post.id}/edit`}>edit</Link>
+          <Link to={`/posts/${post.id}/edit`}>Edit</Link>
           <button onClick={() => onDeleteClick(post.id)}>Delete</button>
         </div>
       </article>

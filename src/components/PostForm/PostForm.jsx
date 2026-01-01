@@ -4,7 +4,13 @@ export default function PostForm({ title, content, onSubmit }) {
       <form onSubmit={onSubmit}>
         <div>
           <label htmlFor="title">Title:</label>
-          <input type="text" id="title" name="title" defaultValue={title} />
+          <input
+            type="text"
+            id="title"
+            name="title"
+            defaultValue={title}
+            required
+          />
         </div>
         <div>
           <label htmlFor="content">Content:</label>
@@ -12,6 +18,7 @@ export default function PostForm({ title, content, onSubmit }) {
             name="content"
             id="content"
             defaultValue={content}
+            required
           ></textarea>
         </div>
         <button>Save</button>

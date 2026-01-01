@@ -14,11 +14,7 @@ export default function CreatePost() {
     const content = formData.get("content");
 
     try {
-      await api.posts.create({
-        title,
-        content,
-        isPublished: false,
-      });
+      await api.posts.create(title, content, false);
       navigate("/");
     } catch (err) {
       setError(err.message);
