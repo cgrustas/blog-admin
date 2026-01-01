@@ -42,7 +42,7 @@ export default function EditPost() {
   }
 
   return (
-    <
+    <PostForm
       title={post.title}
       content={post.content}
       onSubmit={handleUpdate}
