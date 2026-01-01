@@ -61,5 +61,6 @@ export const api = {
   },
   comments: {
     create: vi.fn(),
+    edit: vi.fn(),
   },
 };

@@ -7,6 +7,7 @@ import CommentForm from "../CommentForm/CommentForm";
 export default function PostDetails() {
   const { id } = useParams();
   const [post, setPost] = useState(null);
+  const [editingCommentId, setEditingCommentId] = useState(null);
 
   useEffect(() => {
     async function fetchPost() {
@@ -32,6 +33,31 @@ export default function PostDetails() {
     setPost(newPost);
   }
 
+  function handleEditComment(commentId) {
+    setEditingCommentId(commentId);
+  }
+
+  async function handleEditSubmit(e, commentId) {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const content = formData.get("content");
+
+    const newComment = await api.comments.edit(id, commentId, { content });
+
+    const newComments = post.comments.map((comment) =>
+      comment.id === commentId ? newComment : comment
+    );
+
+    const newPost = {
+      ...post,
+      comments: newComments,
+    };
+
+    setPost(newPost);
+    setEditingCommentId(null);
+  }
+
   return (
     <div>
       <section>
@@ -46,10 +72,22 @@ export default function PostDetails() {
         <p>{post.content}</p>
       </section>
       <section>
-        <CommentForm onSubmit={handleCreateComment} />
-        {post.comments.map((comment) => (
-          <Comment comment={comment} key={comment.id} />
-        ))}
+        <CommentForm onSubmit={(e) => handleCreateComment(e)} />
+        {post.comments.map((comment) =>
+          editingCommentId === comment.id ? (
+            <CommentForm
+              content={comment.content}
+              key={comment.id}
+              onSubmit={(e) => handleEditSubmit(e, comment.id)}
+            />
+          ) : (
+            <Comment
+              comment={comment}
+              key={comment.id}
+              onEditClick={handleEditComment}
+            />
+          )
+        )}
       </section>
     </div>
   );

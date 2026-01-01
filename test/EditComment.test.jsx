@@ -14,6 +14,10 @@ beforeEach(() => {
 test("submitting edited comment calls API with updated content", async () => {
   const user = userEvent.setup();
   api.posts.getById.mockResolvedValue(mockPosts[0]);
+  api.comments.edit.mockResolvedValue({
+    content: "comment-content1-updated",
+    ...mockPosts[0].comments[0],
+  });
 
   renderAtRouteAuthenticated("/posts/1");
 
@@ -30,7 +34,7 @@ test("submitting edited comment calls API with updated content", async () => {
   const editForm = editTextarea.closest("form");
   await user.click(within(editForm).getByRole("button", { name: /respond/i }));
 
-  expect(api.comments.edit).toHaveBeenCalledWith(1, {
+  expect(api.comments.edit).toHaveBeenCalledWith("1", 1, {
     content: "comment-content1-updated",
   });
 });

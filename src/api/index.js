@@ -87,5 +87,19 @@ export const api = {
 
       return res.json();
     },
+    edit: async (postId, commentId, content) => {
+      const res = await fetch(`${API_BASE}/posts/${postId}/${commentId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: { content },
+      });
+
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to edit comment");
+      }
+
+      return res.json();
+    },
   },
 };

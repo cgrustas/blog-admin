@@ -1,4 +1,4 @@
-export default function Comment({ comment }) {
+export default function Comment({ comment, onEditClick }) {
   return (
     <article>
       <div>
@@ -6,6 +6,9 @@ export default function Comment({ comment }) {
         <time dateTime={comment.createdAt.toISOString()}>
           {comment.createdAt.toLocaleDateString()}
         </time>
+      </div>
+      <div>
+        <button onClick={() => onEditClick(comment.id)}>Edit</button>
       </div>
       <p>{comment.content}</p>
     </article>

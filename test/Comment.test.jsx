@@ -25,7 +25,7 @@ test("edit button opens comment form and persists original content", async () =>
 
   await user.click(editButton);
 
-  expect(screen.getByLabelText(/what are your thoughts/i)).toHaveValue(
-    "comment-content1"
-  );
+  expect(
+    await screen.findByDisplayValue("comment-content1")
+  ).toBeInTheDocument();
 });
