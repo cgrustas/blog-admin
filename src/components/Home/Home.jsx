@@ -8,34 +8,48 @@ import PostItem from "../PostItem/PostItem";
 export default function Home() {
   const [posts, setPosts] = useState([]);
   const [searchParams] = useSearchParams();
+  const [error, setError] = useState(null);
   const filter = searchParams.get("filter"); // "all", "published", or "unpublished"
 
   useEffect(() => {
     async function fetchPosts() {
-      setPosts(await api.posts.getAll());
+      try {
+        setPosts(await api.posts.getAll());
+      } catch (err) {
+        setError(err.message);
+      }
     }
 
     fetchPosts();
   }, []);
 
+  if (error) return <p>Error: {error}</p>;
   if (!posts) return <p>Loading...</p>;
 
   async function handlePublishToggleClick(postId) {
     const post = posts.find((post) => post.id === postId);
-    const toggledPost = await api.posts.edit(postId, {
-      isPublished: !post.isPublished,
-    });
-    const newPosts = posts.map((post) => {
-      return post.id === postId ? toggledPost : post;
-    });
-
-    setPosts(newPosts);
+    try {
+      const toggledPost = await api.posts.edit(postId, {
+        isPublished: !post.isPublished,
+      });
+      const newPosts = posts.map((post) => {
+        return post.id === postId ? toggledPost : post;
+      });
+      setPosts(newPosts);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   async function handleDeletePost(postId) {
-    await api.posts.delete(postId);
-    const newPosts = posts.filter((post) => post.id !== postId);
-    setPosts(newPosts);
+    try {
+      await api.posts.delete(postId);
+
+      const newPosts = posts.filter((post) => post.id !== postId);
+      setPosts(newPosts);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   let filteredPosts;

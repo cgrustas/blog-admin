@@ -7,15 +7,21 @@ export default function EditPost() {
   const navigate = useNavigate();
   const { id } = useParams();
   const [post, setPost] = useState();
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     async function fetchPost() {
-      setPost(await api.posts.getById(id));
+      try {
+        setPost(await api.posts.getById(id));
+      } catch (err) {
+        setError(err.message);
+      }
     }
 
     fetchPost();
   }, [id]);
 
+  if (error) return <p>Error: {error}</p>;
   if (!post) return <p>Loading...</p>;
 
   async function handleUpdate(e) {
@@ -24,11 +30,15 @@ export default function EditPost() {
     const title = formData.get("title");
     const content = formData.get("content");
 
-    await api.posts.edit(id, {
-      title,
-      content,
-    });
-    navigate("/");
+    try {
+      await api.posts.edit(id, {
+        title,
+        content,
+      });
+      navigate("/");
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (

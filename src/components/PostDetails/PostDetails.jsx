@@ -8,15 +8,21 @@ export default function PostDetails() {
   const { id } = useParams();
   const [post, setPost] = useState(null);
   const [editingCommentId, setEditingCommentId] = useState(null);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     async function fetchPost() {
-      setPost(await api.posts.getById(id));
+      try {
+        setPost(await api.posts.getById(id));
+      } catch (err) {
+        setError(err.message);
+      }
     }
 
     fetchPost();
   }, [id]);
 
+  if (error) return <p>Error: {error}</p>;
   if (!post) return <p>Loading...</p>;
 
   async function handleCreateComment(e) {
@@ -24,13 +30,17 @@ export default function PostDetails() {
     const formData = new FormData(e.target);
     const content = formData.get("content");
 
-    const newComment = await api.comments.create(id, { content });
-    const newPost = {
-      ...post,
-      comments: [...post.comments, newComment],
-    };
+    try {
+      const newComment = await api.comments.create(id, { content });
+      const newPost = {
+        ...post,
+        comments: [...post.comments, newComment],
+      };
 
-    setPost(newPost);
+      setPost(newPost);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   function handleEditComment(commentId) {
@@ -43,27 +53,35 @@ export default function PostDetails() {
     const formData = new FormData(e.target);
     const content = formData.get("content");
 
-    const newComment = await api.comments.edit(id, commentId, { content });
+    try {
+      const newComment = await api.comments.edit(id, commentId, { content });
 
-    const newComments = post.comments.map((comment) =>
-      comment.id === commentId ? newComment : comment
-    );
+      const newComments = post.comments.map((comment) =>
+        comment.id === commentId ? newComment : comment
+      );
 
-    const newPost = {
-      ...post,
-      comments: newComments,
-    };
+      const newPost = {
+        ...post,
+        comments: newComments,
+      };
 
-    setPost(newPost);
-    setEditingCommentId(null);
+      setPost(newPost);
+      setEditingCommentId(null);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   async function handleDeleteComment(commentId) {
-    await api.comments.delete(id, commentId);
-    const newComments = post.comments.filter(
-      (comment) => comment.id !== commentId
-    );
-    setPost({ ...post, comments: newComments });
+    try {
+      await api.comments.delete(id, commentId);
+      const newComments = post.comments.filter(
+        (comment) => comment.id !== commentId
+      );
+      setPost({ ...post, comments: newComments });
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
