@@ -58,6 +58,14 @@ export default function PostDetails() {
     setEditingCommentId(null);
   }
 
+  async function handleDeleteComment(commentId) {
+    await api.comments.delete(id, commentId);
+    const newComments = post.comments.filter(
+      (comment) => comment.id !== commentId
+    );
+    setPost({ ...post, comments: newComments });
+  }
+
   return (
     <div>
       <section>
@@ -85,6 +93,7 @@ export default function PostDetails() {
               comment={comment}
               key={comment.id}
               onEditClick={handleEditComment}
+              onDeleteClick={handleDeleteComment}
             />
           )
         )}

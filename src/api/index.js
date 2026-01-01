@@ -96,7 +96,20 @@ export const api = {
 
       if (!res.ok) {
         const error = await res.json();
-        throw new Error(error.message || "Failed to edit comment");
+        throw new Error(error.message || "Failed to update comment");
+      }
+
+      return res.json();
+    },
+    delete: async (postId, commentId) => {
+      const res = await fetch(`${API_BASE}/posts/${postId}/${commentId}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+      });
+
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to delete comment");
       }
 
       return res.json();
