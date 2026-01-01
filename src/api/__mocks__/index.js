@@ -7,7 +7,22 @@ export const mockPosts = [
     content: "content1",
     isPublished: false,
     createdAt: new Date(2001, 1, 1),
-    comments: [],
+    comments: [
+      {
+        id: 1,
+        content: "comment-content1",
+        createdAt: new Date(),
+        author: { username: "commenter1" },
+        authorId: 5,
+      },
+      {
+        id: 2,
+        content: "comment-content2",
+        createdAt: new Date(),
+        author: { username: "commenter2" },
+        authorId: 1,
+      },
+    ],
     author: "author1",
     authorId: 1,
   },
