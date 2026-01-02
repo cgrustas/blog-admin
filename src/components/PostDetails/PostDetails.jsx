@@ -3,6 +3,7 @@ import { api } from "../../api";
 import { useState, useEffect } from "react";
 import Comment from "../Comment/Comment";
 import CommentForm from "../CommentForm/CommentForm";
+import styles from "./PostDetails.module.css";
 
 export default function PostDetails() {
   const { id } = useParams();
@@ -22,8 +23,8 @@ export default function PostDetails() {
     fetchPost();
   }, [id]);
 
-  if (error) return <p>Error: {error}</p>;
-  if (!post) return <p>Loading...</p>;
+  if (error) return <p className={styles.error}>{error}</p>;
+  if (!post) return <p className={styles.loading}>Loading...</p>;
 
   async function handleCreateComment(e) {
     e.preventDefault();
@@ -87,34 +88,41 @@ export default function PostDetails() {
   return (
     <div>
       <section>
-        <h1>{post.title}</h1>
-        <div>
+        <h1 className={styles.title}>{post.title}</h1>
+        <div className={styles.meta}>
           <span>{post.author.username}</span>
           <time dateTime={post.createdAt.toISOString()}>
             {post.createdAt.toLocaleDateString()}
           </time>
-          <span>{post.isPublished ? "Published" : "Unpublished"}</span>
+          <span
+            className={`${styles.status} ${post.isPublished ? styles.published : styles.unpublished}`}
+          >
+            {post.isPublished ? "Published" : "Unpublished"}
+          </span>
         </div>
-        <p>{post.content}</p>
+        <p className={styles.content}>{post.content}</p>
       </section>
-      <section>
+      <section className={styles.commentsSection}>
+        <h2 className={styles.commentsTitle}>Comments</h2>
         <CommentForm onSubmit={(e) => handleCreateComment(e)} />
-        {post.comments.map((comment) =>
-          editingCommentId === comment.id ? (
-            <CommentForm
-              content={comment.content}
-              key={comment.id}
-              onSubmit={(e) => handleEditSubmit(e, comment.id)}
-            />
-          ) : (
-            <Comment
-              comment={comment}
-              key={comment.id}
-              onEditClick={handleEditComment}
-              onDeleteClick={handleDeleteComment}
-            />
-          )
-        )}
+        <div className={styles.commentsList}>
+          {post.comments.map((comment) =>
+            editingCommentId === comment.id ? (
+              <CommentForm
+                content={comment.content}
+                key={comment.id}
+                onSubmit={(e) => handleEditSubmit(e, comment.id)}
+              />
+            ) : (
+              <Comment
+                comment={comment}
+                key={comment.id}
+                onEditClick={handleEditComment}
+                onDeleteClick={handleDeleteComment}
+              />
+            )
+          )}
+        </div>
       </section>
     </div>
   );
