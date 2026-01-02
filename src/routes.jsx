@@ -19,15 +19,15 @@ const routes = [
         children: [
           { index: true, element: <Home /> },
           {
-            path: "/posts/:id",
+            path: "posts/:id",
             element: <PostDetails />,
           },
           {
-            path: "/posts/new",
+            path: "posts/new",
             element: <CreatePost />,
           },
           {
-            path: "/posts/:id/edit",
+            path: "posts/:id/edit",
             element: <EditPost />,
           },
         ],
