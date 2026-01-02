@@ -51,7 +51,11 @@ export const api = {
         throw new Error(error.message || "Post retrieval failed");
       }
 
-      return res.json();
+      const data = await res.json();
+      return data.posts.map((post) => ({
+        ...post,
+        createdAt: new Date(post.createdAt),
+      }));
     },
     getById: async (id) => {
       const res = await fetch(`${API_BASE}/posts/${id}`, {
@@ -67,7 +71,15 @@ export const api = {
         throw new Error(error.message || "Post retrieval failed");
       }
 
-      return res.json();
+      const data = await res.json();
+      return {
+        ...data.post,
+        createdAt: new Date(data.post.createdAt),
+        comments: data.post.comments.map((comment) => ({
+          ...comment,
+          createdAt: new Date(comment.createdAt),
+        })),
+      };
     },
     edit: async (id, editFields) => {
       const res = await fetch(`${API_BASE}/posts/${id}`, {
@@ -84,7 +96,11 @@ export const api = {
         throw new Error(error.message || "Post edit failed");
       }
 
-      return res.json();
+      const data = await res.json();
+      return {
+        ...data.post,
+        createdAt: new Date(data.post.createdAt),
+      };
     },
     delete: async (id) => {
       const res = await fetch(`${API_BASE}/posts/${id}`, {
@@ -100,7 +116,7 @@ export const api = {
         throw new Error(error.message || "Failed to delete post");
       }
 
-      return res.json();
+      return;
     },
   },
   comments: {
@@ -119,7 +135,11 @@ export const api = {
         throw new Error(error.message || "Failed to create comment");
       }
 
-      return res.json();
+      const comment = await res.json();
+      return {
+        ...comment,
+        createdAt: new Date(comment.createdAt),
+      };
     },
     edit: async (postId, commentId, content) => {
       const res = await fetch(
@@ -139,7 +159,11 @@ export const api = {
         throw new Error(error.message || "Failed to update comment");
       }
 
-      return res.json();
+      const comment = await res.json();
+      return {
+        ...comment,
+        createdAt: new Date(comment.createdAt),
+      };
     },
     delete: async (postId, commentId) => {
       const res = await fetch(
@@ -158,7 +182,7 @@ export const api = {
         throw new Error(error.message || "Failed to delete comment");
       }
 
-      return res.json();
+      return;
     },
   },
 };
