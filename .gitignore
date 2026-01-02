@@ -24,3 +24,8 @@ dist-ssr
 *.sw?
 
 notes.txt
+
+# dotenv environment variable files
+.env
+.env.*
+!.env.example
