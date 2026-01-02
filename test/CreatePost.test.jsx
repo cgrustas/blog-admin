@@ -20,11 +20,11 @@ test("calls the create post API with the form data", async () => {
 
   await user.click(screen.getByRole("button", { name: /save/i }));
 
-  expect(api.posts.create).toHaveBeenCalledWith({
-    title: "test-title",
-    content: "test-content",
-    isPublished: false,
-  });
+  expect(api.posts.create).toHaveBeenCalledWith(
+    "test-title",
+    "test-content",
+    false
+  );
 });
 
 test("redirects to homepage on a successful submission", async () => {
