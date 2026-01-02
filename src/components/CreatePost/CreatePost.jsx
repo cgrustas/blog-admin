@@ -2,9 +2,10 @@ import { useNavigate } from "react-router-dom";
 import { api } from "../../api";
 import PostForm from "../PostForm/PostForm";
 import { useState } from "react";
+import styles from "./CreatePost.module.css";
+
 export default function CreatePost() {
   const [error, setError] = useState(null);
-
   const navigate = useNavigate();
 
   async function handleCreate(e) {
@@ -21,6 +22,11 @@ export default function CreatePost() {
     }
   }
 
-  if (error) return <p>Error: {error}</p>;
-  return <PostForm onSubmit={handleCreate} />;
+  return (
+    <div>
+      <h1 className={styles.title}>New Post</h1>
+      {error && <p className={styles.error}>{error}</p>}
+      <PostForm onSubmit={handleCreate} />
+    </div>
+  );
 }
