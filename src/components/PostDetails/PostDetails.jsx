@@ -39,6 +39,7 @@ export default function PostDetails() {
       };
 
       setPost(newPost);
+      e.target.reset();
     } catch (err) {
       setError(err.message);
     }
