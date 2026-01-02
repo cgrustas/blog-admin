@@ -2,7 +2,7 @@
   "name": "blog-admin",
   "version": "0.0.0",
   "private": true,
-  "description": "This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.",
+  "description": "Admin dashboard for managing blog posts and comments, built with React and Vite",
   "homepage": "https://github.com/cgrustas/blog-admin#readme",
   "bugs": {
     "url": "https://github.com/cgrustas/blog-admin/issues"
@@ -12,7 +12,7 @@
     "url": "git+https://github.com/cgrustas/blog-admin.git"
   },
   "license": "ISC",
-  "author": "",
+  "author": "Coleman Grustas",
   "type": "module",
   "main": "eslint.config.js",
   "directories": {
