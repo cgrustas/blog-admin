@@ -1,3 +1,5 @@
+@import "./shared/variables.css";
+
 *,
 *::before,
 *::after {
@@ -15,6 +17,8 @@ html {
 
 body {
   line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
 }
 
 img,
@@ -61,4 +65,15 @@ ol,
 ul {
   list-style: none;
   padding-inline: 0;
+}
+
+/* ----- Links ----- */
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
 }
