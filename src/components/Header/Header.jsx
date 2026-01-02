@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 import PostNav from "../PostNav/PostNav";
 import styles from "./Header.module.css";
