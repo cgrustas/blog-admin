@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useAuth } from "../../hooks/useAuth";
+import PostNav from "../PostNav/PostNav";
 import styles from "./Header.module.css";
 
 export default function Header() {
@@ -12,6 +13,7 @@ export default function Header() {
           Home
         </Link>
       )}
+      {token && <PostNav />}
       {token && (
         <button onClick={logout} className={styles.logout}>
           Log Out

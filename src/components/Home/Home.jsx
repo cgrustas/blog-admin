@@ -1,15 +1,14 @@
-// import classes from "./Home.module.css";
+import styles from "./Home.module.css";
 import { api } from "../../api";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import PostNav from "../PostNav/PostNav";
 import PostItem from "../PostItem/PostItem";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
   const [searchParams] = useSearchParams();
   const [error, setError] = useState(null);
-  const filter = searchParams.get("filter"); // "all", "published", or "unpublished"
+  const filter = searchParams.get("filter");
 
   useEffect(() => {
     async function fetchPosts() {
@@ -62,9 +61,8 @@ export default function Home() {
   filteredPosts.sort((a, b) => b.createdAt - a.createdAt);
   return (
     <div>
-      <h1>Home</h1>
-      <PostNav />
-      <ul>
+      <h1 className={styles.title}>Home</h1>
+      <ul className={styles.list}>
         {filteredPosts.length > 0 ? (
           filteredPosts.map((post) => {
             return (
@@ -77,7 +75,7 @@ export default function Home() {
             );
           })
         ) : (
-          <p>Post list is empty</p>
+          <p className={styles.empty}>Post list is empty</p>
         )}
       </ul>
     </div>

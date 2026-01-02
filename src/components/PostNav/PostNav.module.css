@@ -1,0 +1,21 @@
+.nav {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.link {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-md);
+}
+
+.link:hover {
+  color: var(--color-text);
+  text-decoration: none;
+  background-color: var(--color-bg-secondary);
+}
+
+.active {
+  color: var(--color-primary);
+  background-color: var(--color-bg-secondary);
+}
