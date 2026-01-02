@@ -1,14 +1,11 @@
 import { Link } from "react-router-dom";
+import styles from "./ErrorPage.module.css";
 
-const ErrorPage = () => {
+export default function ErrorPage() {
   return (
-    <div>
-      <h1>Oh no, this route doesn't exist!</h1>
-      <Link to="/">
-        You can go back to the home page by clicking here, though!
-      </Link>
+    <div className={styles.container}>
+      <h1 className={styles.title}>Oh no, this route doesn't exist!</h1>
+      <Link to="/">Go back to the home page</Link>
     </div>
   );
-};
-
-export default ErrorPage;
+}
