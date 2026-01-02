@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../../api";
 import PostForm from "../PostForm/PostForm";
 import { useState, useEffect } from "react";
+import styles from "./EditPost.module.css";
 
 export default function EditPost() {
   const navigate = useNavigate();
@@ -21,8 +22,8 @@ export default function EditPost() {
     fetchPost();
   }, [id]);
 
-  if (error) return <p>Error: {error}</p>;
-  if (!post) return <p>Loading...</p>;
+  if (error) return <p className={styles.error}>{error}</p>;
+  if (!post) return <p className={styles.loading}>Loading...</p>;
 
   async function handleUpdate(e) {
     e.preventDefault();
@@ -42,10 +43,13 @@ export default function EditPost() {
   }
 
   return (
-    <PostForm
-      title={post.title}
-      content={post.content}
-      onSubmit={handleUpdate}
-    />
+    <div>
+      <h1 className={styles.title}>Edit Post</h1>
+      <PostForm
+        title={post.title}
+        content={post.content}
+        onSubmit={handleUpdate}
+      />
+    </div>
   );
 }
